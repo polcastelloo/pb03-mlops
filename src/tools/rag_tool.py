@@ -33,13 +33,9 @@ def rag_ask(consulta: str) -> dict:
     # Importación perezosa: solo cargamos el RAG si se usa.
     from rag.rag_ask import rag_ask as _rag_ask
 
-    resultado = _rag_ask(consulta)
-    respuesta = resultado["respuesta"]
-    # TEMPORAL (diagnóstico): si hubo un error interno, lo mostramos.
-    if resultado.get("error"):
-        respuesta = f"{respuesta} [DEBUG_ERROR: {resultado['error']}]"
+        resultado = _rag_ask(consulta)
     return {
-        "respuesta": respuesta,
+        "respuesta": resultado["respuesta"],
         "abstencion": resultado["abstencion"],
         "fuentes": resultado["fuentes"],
     }
