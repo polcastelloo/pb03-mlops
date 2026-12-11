@@ -33,7 +33,7 @@ def rag_ask(consulta: str) -> dict:
     # Importación perezosa: solo cargamos el RAG si se usa.
     from rag.rag_ask import rag_ask as _rag_ask
 
-        resultado = _rag_ask(consulta)
+    resultado = _rag_ask(consulta)
     return {
         "respuesta": resultado["respuesta"],
         "abstencion": resultado["abstencion"],
