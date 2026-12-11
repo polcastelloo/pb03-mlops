@@ -34,8 +34,12 @@ def rag_ask(consulta: str) -> dict:
     from rag.rag_ask import rag_ask as _rag_ask
 
     resultado = _rag_ask(consulta)
+    respuesta = resultado["respuesta"]
+    # TEMPORAL (diagnóstico): si hubo un error interno, lo mostramos.
+    if resultado.get("error"):
+        respuesta = f"{respuesta} [DEBUG_ERROR: {resultado['error']}]"
     return {
-        "respuesta": resultado["respuesta"],
+        "respuesta": respuesta,
         "abstencion": resultado["abstencion"],
         "fuentes": resultado["fuentes"],
     }
