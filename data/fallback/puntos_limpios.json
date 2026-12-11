@@ -1,0 +1,37 @@
+[
+  {
+    "nombre": "Punto Limpio Fijo Villaverde",
+    "distrito": "Villaverde",
+    "direccion": "Calle del Vidrio, 12",
+    "horario": {"L-V": "07:30-20:00", "S": "09:00-14:00", "D": "cerrado"},
+    "admite": ["aceite", "pilas", "muebles", "escombros", "electrodomésticos", "pintura"]
+  },
+  {
+    "nombre": "Punto Limpio Fijo Chamberí",
+    "distrito": "Chamberí",
+    "direccion": "Calle de Santa Engracia, 120",
+    "horario": {"L-V": "08:00-20:00", "S": "09:00-14:00", "D": "cerrado"},
+    "admite": ["aceite", "pilas", "muebles", "aparatos electrónicos", "ropa"]
+  },
+  {
+    "nombre": "Punto Limpio Fijo Retiro",
+    "distrito": "Retiro",
+    "direccion": "Avenida de la Paz, 45",
+    "horario": {"L-V": "07:30-20:00", "S": "09:00-14:00", "D": "10:00-14:00"},
+    "admite": ["aceite", "pilas", "muebles", "escombros", "fluorescentes"]
+  },
+  {
+    "nombre": "Punto Limpio Fijo Carabanchel",
+    "distrito": "Carabanchel",
+    "direccion": "Calle de Monseñor Óscar Romero, 30",
+    "horario": {"L-V": "07:30-20:00", "S": "09:00-14:00", "D": "cerrado"},
+    "admite": ["aceite", "pilas", "muebles", "escombros", "electrodomésticos", "aceite de motor"]
+  },
+  {
+    "nombre": "Punto Limpio Móvil Centro",
+    "distrito": "Centro",
+    "direccion": "Plaza de la Cebada (los martes)",
+    "horario": {"L-V": "09:00-14:00", "S": "cerrado", "D": "cerrado"},
+    "admite": ["aceite", "pilas", "pequeños aparatos", "móviles", "cartuchos de tinta"]
+  }
+]

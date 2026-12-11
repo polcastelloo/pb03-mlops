@@ -1,0 +1,30 @@
+# Entornos
+.venv/
+venv/
+env/
+
+# Secretos
+.env
+front/.env
+
+# Base de datos local
+*.db
+pb03_local.db
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Artefactos pesados del RAG (se regeneran reindexando)
+output/embeddings.json
+
+# NOTA: output/chroma_db/ y output/chunks.json SÍ se suben para que
+# funcione al clonar / dentro de la imagen Docker sin reindexar.
+
+# Streamlit
+.streamlit/secrets.toml
+
+# SO / editor
+.DS_Store
+.ipynb_checkpoints/

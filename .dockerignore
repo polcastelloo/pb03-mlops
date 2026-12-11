@@ -1,0 +1,10 @@
+.git
+.venv
+venv
+__pycache__
+*.pyc
+.env
+front/.env
+pb03_local.db
+*.db
+.streamlit/secrets.toml

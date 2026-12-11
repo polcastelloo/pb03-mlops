@@ -1,0 +1,7 @@
+[
+  {"pregunta": "¿Dónde puedo tirar el aceite vegetal usado?", "tipo": "in-corpus"},
+  {"pregunta": "¿En qué contenedor van los envases de plástico?", "tipo": "in-corpus"},
+  {"pregunta": "¿Qué hago con un electrodoméstico viejo?", "tipo": "in-corpus"},
+  {"pregunta": "¿Dónde hay un punto limpio en Retiro y qué horario tiene?", "tipo": "servicios"},
+  {"pregunta": "¿Qué horario tiene el Museo del Prado?", "tipo": "fuera-de-corpus"}
+]
