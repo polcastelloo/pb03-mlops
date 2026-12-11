@@ -4,6 +4,7 @@ import os
 
 from dotenv import load_dotenv
 from google import genai
+from google.genai import types
 
 from rag.rag_config import BASE_DIR
 
@@ -36,6 +37,9 @@ def crear_cliente_gemini() -> genai.Client:
             "Configúrala en el archivo .env."
         )
 
+    # api_version="v1beta": donde existen los modelos "*-latest"
+    # (en "v1" no están y da 404 al generar).
     return genai.Client(
-        api_key=api_key
+        api_key=api_key,
+        http_options=types.HttpOptions(api_version="v1beta"),
     )
