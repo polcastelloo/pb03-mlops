@@ -14,6 +14,7 @@ import logging
 
 from fastapi import FastAPI, Depends, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import HTMLResponse
 
 from config import ES_POSTGRES, ASK_TIMEOUT_SECONDS, CORS_ORIGINS
 from schemas import AskIn, AskOut, ApproveIn, MessageOut
@@ -71,8 +72,83 @@ async def log_peticiones(request: Request, call_next):
 
 
 # ---------------------------------------------------------
+# PÁGINA DE CHAT (raíz) — interfaz sencilla para usar el agente
+# sin Swagger. La API key se escribe en la propia página (no va
+# en el código).
+# ---------------------------------------------------------
+PAGINA_CHAT = """<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asistente de residuos de Madrid</title>
+<style>
+ :root{--verde:#2e7d32;--bg:#f4f6f4;}
+ *{box-sizing:border-box;font-family:system-ui,Segoe UI,Roboto,sans-serif;}
+ body{margin:0;background:var(--bg);color:#1b1b1b;}
+ header{background:var(--verde);color:#fff;padding:16px 20px;}
+ header h1{margin:0;font-size:1.15rem;}
+ header p{margin:4px 0 0;font-size:.85rem;opacity:.9;}
+ .wrap{max-width:760px;margin:0 auto;padding:16px;}
+ .key{display:flex;gap:8px;margin-bottom:12px;}
+ .key input{flex:1;padding:10px;border:1px solid #ccc;border-radius:8px;}
+ #chat{background:#fff;border:1px solid #e3e3e3;border-radius:12px;padding:16px;min-height:300px;max-height:60vh;overflow:auto;}
+ .msg{margin:10px 0;padding:10px 14px;border-radius:12px;max-width:85%;white-space:pre-wrap;line-height:1.45;}
+ .user{background:#e3f2e4;margin-left:auto;}
+ .bot{background:#f0f0f0;}
+ .bar{display:flex;gap:8px;margin-top:12px;}
+ .bar input{flex:1;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:1rem;}
+ .bar button{padding:12px 18px;background:var(--verde);color:#fff;border:0;border-radius:10px;font-size:1rem;cursor:pointer;}
+ .muted{color:#888;font-size:.85rem;}
+ a{color:var(--verde);}
+</style>
+</head>
+<body>
+<header>
+ <h1>&#9851; Asistente de residuos de Madrid</h1>
+ <p>Agente (LangGraph) + RAG, publicado con FastAPI &middot; PostgreSQL &middot; Docker &middot; Render &middot; <a href="/docs">API /docs</a></p>
+</header>
+<div class="wrap">
+ <div class="key"><input id="apikey" type="password" placeholder="Pega aqui la API key de demo"></div>
+ <div id="chat"><div class="msg bot">Hola. Preguntame sobre residuos, reciclaje o puntos limpios en Madrid. (Introduce la API key arriba.)</div></div>
+ <div class="bar">
+   <input id="pregunta" placeholder="&iquest;Donde tiro el aceite usado?" onkeydown="if(event.key==='Enter')enviar()">
+   <button onclick="enviar()">Enviar</button>
+ </div>
+ <p class="muted">Free tier: la primera respuesta puede tardar ~50s si el servicio estaba dormido.</p>
+</div>
+<script>
+ const tid = 'web-' + Math.random().toString(36).slice(2,10);
+ const chat = document.getElementById('chat');
+ function add(t,c){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
+ async function enviar(){
+   const key=document.getElementById('apikey').value.trim();
+   const inp=document.getElementById('pregunta'); const q=inp.value.trim();
+   if(!q) return;
+   if(!key){add('Primero pega la API key de demo arriba.','bot');return;}
+   add(q,'user'); inp.value='';
+   const p=add('Pensando...','bot');
+   try{
+     const r=await fetch('/ask?api_key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pregunta:q,thread_id:tid,auto_aprobar:true})});
+     const j=await r.json();
+     if(r.status===401){p.textContent='API key incorrecta.';return;}
+     p.textContent=j.respuesta||JSON.stringify(j);
+   }catch(e){p.textContent='Error: '+e;}
+ }
+</script>
+</body>
+</html>"""
+
+
+# ---------------------------------------------------------
 # RUTAS PÚBLICAS
 # ---------------------------------------------------------
+@app.get("/", response_class=HTMLResponse)
+def home():
+    """Página de chat sencilla para usar el agente sin Swagger."""
+    return PAGINA_CHAT
+
+
 @app.get("/health")
 def health():
     """Pulso del servicio. Indica que el almacenamiento es Postgres."""
